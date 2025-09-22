@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Commands\ResponseJsonCommand;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -27,14 +28,10 @@ class UserController extends Controller
         $users = $query->get();
 
         $data = [
-            "status" => "success",
-            "message" => "user list",
-            "data" => [
                 "users" => $users
-            ]
         ];
 
-        return response()->json($data, 200);
+        return ResponseJsonCommand::responseSuccess("user list", $data);
     }
 
     /**
@@ -86,14 +83,10 @@ class UserController extends Controller
         $user = User::create($toinsert);
 
         $data = [
-            "status" => "success",
-            "message" => "user created",
-            "data" => [
                 "user" => $user,
-            ]
         ];
 
-        return response()->json($data, 201);
+        return ResponseJsonCommand::responseSuccess("user created", $data, 201);
     }
 
     /**
@@ -102,14 +95,10 @@ class UserController extends Controller
     public function show(User $user)
     {
         $data = [
-            "status" => "success",
-            "message" => "user showed",
-            "data" => [
                 "user" => $user,
-            ]
         ];
 
-        return response()->json($data, 200);
+        return ResponseJsonCommand::responseSuccess("user showed", $data, 200);
     }
 
     /**
@@ -166,14 +155,10 @@ class UserController extends Controller
         $user->refresh();
 
         $data = [
-            "status" => "success",
-            "message" => "user updated",
-            "data" => [
                 "user" => $user,
-            ]
         ];
 
-        return response()->json($data, 200);
+        return ResponseJsonCommand::responseSuccess("user updated", $data, 200);
     }
 
     /**
@@ -189,14 +174,10 @@ class UserController extends Controller
         $user->delete();
 
         $data = [
-            "status" => "success",
-            "message" => "user deleted",
-            "data" => [
                 "user" => null,
-            ]
         ];
 
-        return response()->json($data, 200);
+        return ResponseJsonCommand::responseSuccess("user deleted", $data, 200);
     }
 
     public function uploadImage(Request $request, User $user)
@@ -238,13 +219,9 @@ class UserController extends Controller
         }
 
         $data = [
-            "status" => "success",
-            "message" => "user images uploaded",
-            "data" => [
                 "user" => $user,
-            ]
         ];
 
-        return response()->json($data, 200);
+        return ResponseJsonCommand::responseSuccess("user images uploaded", $data, 200);
     }
 }
