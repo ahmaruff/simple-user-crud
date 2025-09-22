@@ -2,6 +2,26 @@
 
 Simple CRUD app
 
+## Challege 1
+`/one`
+
+## Challege 2
+`/two`
+
+## Challege 3
+
+```
+GET      /api/users    # list all users data
+POST     /api/users    # create new user
+GET      /api/users/1  # show single user
+PUT      /api/users/1  # update user data
+DELETE   /api/users/1  # delete user
+
+POST  /api/users/1/upload-image # upload image user
+```
+
+---
+
 ## Postman Collection
 
 Please check [crud-testing-postman_collection.json](crud-testing-postman_collection.json)
@@ -39,3 +59,11 @@ Please check [crud-testing-postman_collection.json](crud-testing-postman_collect
     }
 }
 ```
+
+## Please Check my projects below
+- [Tada - markdown todolist cli](https://github.com/ahmaruff/tada)
+- [Terminal Chat](https://github.com/ahmaruff/terminal-chat)
+- [Laravel Todolist](https://github.com/ahmaruff/todos-laravel-api)
+- [CRUD employee](https://github.com/ahmaruff/employee-mgmt)
+- [simple CRUD ewallet](https://github.com/ahmaruff/ewallet-php)
+- [todolist express js](https://github.com/ahmaruff/todolist-express-vue)
