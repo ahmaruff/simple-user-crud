@@ -15,5 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->dontFlash([
+            'current_password',
+            'password',
+            'password_confirmation',
+        ]);
+
+        // Single exception handler that routes to service
+        $exceptions->render(function (Throwable $e) {
+            return app(App\Services\ExceptionHandlerService::class)->handle($e);
+        });
     })->create();
